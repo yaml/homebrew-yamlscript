@@ -1,18 +1,18 @@
 class Libys < Formula
   desc "YAMLScript shared library"
   homepage "https://github.com/yaml/yamlscript"
-  version "0.3.6"
+  version "0.3.7"
   license "MIT"
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/yaml/yamlscript/releases/download/" \
         "#{version}/libys-#{version}-linux-x64.tar.xz"
-      sha256 "612faa053deee84d5376c4ead895eb27e0036b8c1461a24bc9e6aa7ae576196a"
+      sha256 "f1446e95085d3a3fdb4272aa6f2bf58a08dd423e43ad598fac4b90ee21fd9ab7"
     elsif Hardware::CPU.arm?
       url "https://github.com/yaml/yamlscript/releases/download/" \
         "#{version}/libys-#{version}-linux-aarch64.tar.xz"
-      sha256 "32a859e0ec20b613ee3ec93744da053d1119148ccc711ea18e4d706a0078eee0"
+      sha256 "f7432744da95ac8843d09e0b219dd8a3b926fffcc7b2088d5240d4db1d4e4f0f"
     else
       odie "libys is not available for this Linux architecture"
     end
@@ -22,7 +22,7 @@ class Libys < Formula
     if Hardware::CPU.arm?
       url "https://github.com/yaml/yamlscript/releases/download/" \
         "#{version}/libys-#{version}-macos-arm64.tar.xz"
-      sha256 "425eba1254afbe7e6238b0f35b91f6a7c8b48858c32ce033492c1921799aeeaa"
+      sha256 "c40eb66b6898f2cf121c84c60d72d6e0b1879844b616e83e608a98afa242dbeb"
     else
       odie "libys is not available for this macOS architecture"
     end
