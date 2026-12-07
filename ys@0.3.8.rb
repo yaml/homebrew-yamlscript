@@ -1,0 +1,49 @@
+class YsAT038 < Formula
+  desc "Program in YAML - Code is Data"
+  homepage "https://github.com/yaml/yamlscript"
+  version "0.3.8"
+  license "MIT"
+
+  on_linux do
+    if Hardware::CPU.intel?
+      url "https://github.com/yaml/yamlscript/releases/download/" \
+        "#{version}/ys-#{version}-linux-x64.tar.xz"
+      sha256 "ac505de587934cebb9a9d791799c5586b21e3ae5aafe1099fe8552f7ab81cd37"
+    elsif Hardware::CPU.arm?
+      url "https://github.com/yaml/yamlscript/releases/download/" \
+        "#{version}/ys-#{version}-linux-aarch64.tar.xz"
+      sha256 "765dfcc8c3521e0e0a6c155f152a48fc12102756a4975fbfa56bc7aa6d551061"
+    else
+      odie "YAMLScript is not available for this Linux architecture"
+    end
+  end
+
+  on_macos do
+    if Hardware::CPU.arm?
+      url "https://github.com/yaml/yamlscript/releases/download/" \
+        "#{version}/ys-#{version}-macos-arm64.tar.xz"
+      sha256 "0293f37cf459a439fc2530ce6b62bc5248c1abeb6bc2020a7bab64d34dfcbc9f"
+    else
+      odie "YAMLScript is not available for this macOS architecture"
+    end
+  end
+
+  def install
+    bin.install "ys"
+    bin.install "ys-0"
+    bin.install "ys-#{version}"
+  end
+
+  def caveats
+    <<~EOS
+      To run 'ys -T bb' compiled scripts under babashka
+      without java, install the ys.v0 jars into ~/.m2 with:
+        ys --install-m2
+    EOS
+  end
+
+  test do
+    assert_equal "YAMLScript #{version}\n",
+      pipe_output("#{bin}/ys --version")
+  end
+end
