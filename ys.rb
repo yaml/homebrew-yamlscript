@@ -1,18 +1,18 @@
 class Ys < Formula
   desc "Program in YAML - Code is Data"
   homepage "https://github.com/yaml/yamlscript"
-  version "0.3.8"
+  version "0.3.9"
   license "MIT"
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/yaml/yamlscript/releases/download/" \
         "#{version}/ys-#{version}-linux-x64.tar.xz"
-      sha256 "ac505de587934cebb9a9d791799c5586b21e3ae5aafe1099fe8552f7ab81cd37"
+      sha256 "b7016658c9356a9a7a83ed816fe7a2d1ce5cb19126f03414e71452a7818478b1"
     elsif Hardware::CPU.arm?
       url "https://github.com/yaml/yamlscript/releases/download/" \
         "#{version}/ys-#{version}-linux-aarch64.tar.xz"
-      sha256 "765dfcc8c3521e0e0a6c155f152a48fc12102756a4975fbfa56bc7aa6d551061"
+      sha256 "11fabb50d913b26ff28e1640655927159e3484374e1ff8720f73d232af7bd11a"
     else
       odie "YAMLScript is not available for this Linux architecture"
     end
@@ -22,7 +22,7 @@ class Ys < Formula
     if Hardware::CPU.arm?
       url "https://github.com/yaml/yamlscript/releases/download/" \
         "#{version}/ys-#{version}-macos-arm64.tar.xz"
-      sha256 "0293f37cf459a439fc2530ce6b62bc5248c1abeb6bc2020a7bab64d34dfcbc9f"
+      sha256 "110d42084e1972bb8a81fb4ce669ff1348aa2f489b9229c1095d9daf7d6509e6"
     else
       odie "YAMLScript is not available for this macOS architecture"
     end
